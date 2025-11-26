@@ -1,0 +1,404 @@
+<!--
+Talha's Kitchen - Single-file website (index.html)
+
+How to use:
+1) Replace the profile image: put your photo at /data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAx... (recommended 800x800 or 1200x1200, JPG or PNG).
+   - If you want me to insert your photo, upload the image in this chat and reply "ADD PHOTO" — I'll update the file here.
+
+2) To preview locally: open this file (index.html) in any browser.
+
+3) To publish on GitHub Pages (quick):
+   a) Create a new GitHub repository (e.g., talha-kitchen).
+   b) Add this file as index.html and create a folder 'assets' with your profile.jpg.
+   c) Commit and push to the main branch. Then go to Settings -> Pages -> Select branch: main / (root) -> Save.
+   d) Your site will be available at: https://<your-github-username>.github.io/<repo-name>/  (example: https://muhammadtalha.github.io/talha-kitchen/)
+
+Alternative: Deploy on Netlify (drag & drop) or Vercel for instant publishing.
+
+Want me to publish for you? I can't access your GitHub or publish directly without your credentials. But I can:
+ - Insert your picture into the site if you upload it here.
+ - Create ready-to-upload files and guide you step-by-step to publish.
+
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Talha's Kitchen</title>
+  <meta name="description" content="Talha's Kitchen - Simple, tasty recipes" />
+  <style>
+    :root{
+      --bg-light:#fff6ea;
+      --card:#ffffff;
+      --accent:#f4b400;
+      --text:#2b2b2b;
+      --muted:#6b6b6b;
+      --shadow:0 8px 24px rgba(0,0,0,0.12);
+      --radius:18px;
+
+      /* DARK MODE */
+      --bg-dark:#0f0f0f;
+      --card-dark:#1a1a1a;
+      --text-dark:#f1f1f1;
+      --muted-dark:#bdbdbd;
+      --accent-dark:#ffcc33;
+    }
+
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Arial;
+      background:var(--bg-light);
+      color:var(--text);
+      transition:0.3s ease;
+    }
+
+    body.dark{
+      background:var(--bg-dark);
+      color:var(--text-dark);
+    }
+
+    .container{max-width:1000px;margin:32px auto;padding:20px}
+
+    /* Premium Header */
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding-bottom:16px;
+    }
+
+    .brand{display:flex;align-items:center;gap:14px}
+
+    .logo img{
+      width:72px;height:72px;border-radius:var(--radius);
+      object-fit:cover;
+      box-shadow:var(--shadow);
+      border:3px solid #fff;
+    }
+
+    h1{margin:0;font-size:26px;font-weight:700}
+    p.lead{margin:0;color:var(--muted)}
+
+    /* Dark mode header */
+    body.dark .logo img{border-color:#000}
+    body.dark p.lead{color:var(--muted-dark)}
+
+    /* Premium Hero */
+    .hero{
+      margin-top:24px;
+      padding:28px;
+      border-radius:var(--radius);
+      background:linear-gradient(135deg,#ffe7b3,#fff);
+      box-shadow:var(--shadow);
+      display:grid;grid-template-columns:1fr 320px;gap:24px;
+    }
+    body.dark .hero{
+      background:linear-gradient(135deg,#1a1a1a,#111);
+    }
+
+    .btn{
+      display:inline-block;padding:12px 20px;
+      background:var(--accent);
+      color:#fff;text-decoration:none;border-radius:12px;font-weight:600
+    }
+    body.dark .btn{background:var(--accent-dark);}
+
+    /* Profile with glow */
+    .profile img{
+      width:240px;height:240px;border-radius:50%;object-fit:cover;
+      border:6px solid #fff;
+      box-shadow:0 0 25px rgba(255,180,0,0.55);
+    }
+    body.dark .profile img{
+      border-color:#000;
+      box-shadow:0 0 30px rgba(255,200,0,0.65);
+    }
+
+    .card{
+      background:var(--card);
+      padding:18px;border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    body.dark .card{background:var(--card-dark)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:16px}
+
+    .recipe{
+      background:linear-gradient(#fff,#fff5d9);
+      border-radius:var(--radius);
+    }
+    body.dark .recipe{background:linear-gradient(#1a1a1a,#111)}
+
+    footer{text-align:center;margin-top:30px;color:var(--muted)}
+    body.dark footer{color:var(--muted-dark)}
+
+    /* Dark mode toggle button */
+    .toggle{
+      cursor:pointer;padding:10px 16px;border-radius:10px;
+      background:#111;color:#fff;
+      font-size:14px;font-weight:600;
+      user-select:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo card">
+          <!-- Replace this image with your logo if you want. Default is profile placeholder -->
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAx..." alt="Talha's photo / logo" id="logo-img">
+        </div>
+        <div>
+          <h1>Talha's Kitchen</h1>
+          <p class="lead">Simple, tasty recipes — made for you</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="card intro">
+          <h2>Welcome to Talha's Kitchen</h2>
+          <p>Yahan aapko rozana asaan recipes milengi — breakfast, lunch, dessert aur quick snacks. Har recipe ke saath ingredients aur steps diye gaye hain.</p>
+          <p style="margin-top:12px"><a class="btn" href="#recipes">Dekhein Recipes</a></p>
+        </div>
+
+        <div id="recipes" class="grid">
+
+          <article class="recipe card">
+            <h4>Chicken Biryani</h4>
+            <p>Time: 60–75 min — Spicy & Authentic</p>
+            <details>
+              <summary>Ingredients</summary>
+              <ul>
+                <li>Chicken – 1 kg</li>
+                <li>Basmati Rice – 1/2 kg</li>
+                <li>Onions – 3 large (fried)</li>
+                <li>Tomatoes – 2 chopped</li>
+                <li>Yogurt – 1 cup</li>
+                <li>Garlic Ginger Paste – 2 tbsp</li>
+                <li>Biryani Masala – 2 tbsp</li>
+                <li>Red Chili Powder – 1 tbsp</li>
+                <li>Turmeric – 1/2 tsp</li>
+                <li>Whole Spices – Bay leaf, Black cardamom, Cloves</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Steps</summary>
+              <ol>
+                <li>Rice ko 70% boil karke side par rakhein.</li>
+                <li>Chicken ko oil mein fry karein, phir ginger garlic add karein.</li>
+                <li>Tomatoes, yogurt aur masale add karke 20 min dum dein.</li>
+                <li>Ek patile mein rice + chicken ki layers banayein.</li>
+                <li>Top par color aur fried onions daal kar 15 min dum.</li>
+              </ol>
+            </details>
+          </article>
+
+          <article class="recipe card">
+            <h4>Zinger Burger</h4>
+            <p>Time: 25 min — Crispy & Juicy</p>
+            <details>
+              <summary>Ingredients</summary>
+              <ul>
+                <li>Chicken Fillet – 2</li>
+                <li>Flour – 1 cup</li>
+                <li>Cornflour – 1/2 cup</li>
+                <li>Paprika – 1 tsp</li>
+                <li>Black Pepper – 1 tsp</li>
+                <li>Salt – 1 tsp</li>
+                <li>Milk – 1 cup</li>
+                <li>Burger Buns – 2</li>
+                <li>Mayo + Chili Garlic Sauce</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Steps</summary>
+              <ol>
+                <li>Chicken ko papri­ka, pepper, salt se marinate karein.</li>
+                <li>Milk mein dip karke flour mixture mein coat karein.</li>
+                <li>Chicken ko deep fry karein until crispy.</li>
+                <li>Mayo sauce bun par lagayein, lettuce + chicken add karein.</li>
+              </ol>
+            </details>
+          </article>
+
+          <article class="recipe card">
+            <h4>Chicken Shawarma</h4>
+            <p>Time: 30 min — Juicy & Saucy</p>
+            <details>
+              <summary>Ingredients</summary>
+              <ul>
+                <li>Chicken Boneless – 300g</li>
+                <li>Vinegar – 1 tbsp</li>
+                <li>Lemon – 1</li>
+                <li>Shawarma Masala – 1 tbsp</li>
+                <li>Garlic Paste – 1 tsp</li>
+                <li>Yogurt – 2 tbsp</li>
+                <li>Pita Bread</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Steps</summary>
+              <ol>
+                <li>Chicken ko shawarma masale + yogurt + vinegar + garlic se marinate karein.</li>
+                <li>Pan mein fry karein jab tak golden na ho.</li>
+                <li>Pita bread mein mayo + chicken + salad fill karein.</li>
+              </ol>
+            </details>
+          </article>
+
+          <article class="recipe card">
+            <h4>Chicken Karahi</h4>
+            <p>Time: 35 min — Restaurant Style</p>
+            <details>
+              <summary>Ingredients</summary>
+              <ul>
+                <li>Chicken – 500g</li>
+                <li>Tomatoes – 4</li>
+                <li>Green Chilies – 3</li>
+                <li>Garlic Ginger – 2 tbsp</li>
+                <li>Red Chili Powder – 1 tbsp</li>
+                <li>Black Pepper – 1/2 tsp</li>
+                <li>Salt – 1 tsp</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Steps</summary>
+              <ol>
+                <li>Oil garam karein, chicken add karke fry.</li>
+                <li>Garlic ginger, tomatoes aur masale add karein.</li>
+                <li>20 min cover karke cook karein.</li>
+                <li>Green chilies aur butter dal kar 5 min dum.</li>
+              </ol>
+            </details>
+          </article>
+
+          <article class="recipe card">
+            <h4>Pasta Alfredo</h4>
+            <p>Time: 20 min — Creamy & Cheesy</p>
+            <details>
+              <summary>Ingredients</summary>
+              <ul>
+                <li>Pasta – 2 cups</li>
+                <li>Milk – 1 cup</li>
+                <li>Cream – 1/2 cup</li>
+                <li>Butter – 2 tbsp</li>
+                <li>Black Pepper – 1 tsp</li>
+                <li>Salt – to taste</li>
+                <li>Chicken Strips (optional)</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Steps</summary>
+              <ol>
+                <li>Pasta boil karein.</li>
+                <li>Butter melt kar ke milk + cream add karein.</li>
+                <li>Salt, pepper aur pasta mix karein.</li>
+                <li>Optional: Chicken strips add karein.</li>
+              </ol>
+            </details>
+          </article>
+
+        </div>
+      </div>
+
+      <aside class="card profile">
+        <!-- Put your personal photo here as data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAx... -->
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAx..." alt="Talha's photo" id="profile-img">
+        <h3>Talha Khan</h3>
+        <p>Home cook • Recipe creator</p>
+        <p style="margin-top:12px"><a class="btn" href="#contact">Contact</a></p>
+      </aside>
+    </section>
+
+    <section class="card" id="contact" style="margin-top:18px">
+      <h3>Contact</h3>
+      <p>Agar aap mujhe contact karna chahain to email: <strong>your-email@example.com</strong> (replace this in the file)</p>
+    </section>
+
+    <footer>
+      <small>© Talha's Kitchen — Built with ❤️</small>
+    </footer>
+  </div>
+
+  <!-- Optional JavaScript to replace image if file missing -->
+  <script>
+    // If data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAx... is missing (404), replace with a simple SVG placeholder encoded data URI.
+    function setPlaceholderIfMissing(imgId){
+      const img=document.getElementById(imgId);
+      if(!img) return;
+      img.onerror = ()=>{
+        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
+            <rect width="100%" height="100%" fill="#f4b400"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="32" fill="#fff">Talha's Kitchen</text>
+          </svg>`);
+      };
+    }
+    setPlaceholderIfMissing('profile-img');
+    setPlaceholderIfMissing('logo-img');
+  </script>
+
+<style>
+.recipe-card{background:#fff3;border-radius:20px;padding:20px;margin:20px 0;box-shadow:0 4px 12px #0003;backdrop-filter:blur(6px);} 
+.recipe-card img{width:100%;border-radius:15px;margin-bottom:10px;} 
+.recipe-title{font-size:26px;font-weight:bold;margin-bottom:10px;} 
+.recipe-steps{line-height:1.6;margin-top:10px;} 
+.recipe-section-title{font-size:32px;font-weight:bold;margin-top:40px;margin-bottom:20px;text-align:center;} 
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;} 
+.recipe-card:hover{transform:translateY(-5px);transition:0.3s;} 
+</style>
+<section id="recipes" class="p-6">
+<h2 class="recipe-section-title">Delicious Recipes</h2>
+<div class="recipe-grid">-extended" class="p-6">
+<h2 class="text-3xl font-bold mb-4">More Delicious Recipes</h2>
+<h3 class="text-2xl font-semibold mt-6">Zinger Burger</h3>
+<p><strong>Ingredients:</strong> Chicken breast, spices, flour, egg, breadcrumbs, bun, mayo sauce.</p>
+<p><strong>Steps:</strong> Slice chicken, marinate, coat in flour & egg, deep fry, assemble with sauce.</p>
+<h3 class="text-2xl font-semibold mt-6">Chicken Shawarma</h3>
+<p><strong>Ingredients:</strong> Chicken, yogurt, lemon, garlic, spices, pita bread.</p>
+<p><strong>Steps:</strong> Marinate chicken, grill, slice, prepare garlic sauce, roll in pita.</p>
+<h3 class="text-2xl font-semibold mt-6">Pizza</h3>
+<p><strong>Ingredients:</strong> Dough, pizza sauce, cheese, toppings.</p>
+<p><strong>Steps:</strong> Prepare dough, spread sauce, add cheese & toppings, bake.</p>
+<h3 class="text-2xl font-semibold mt-6">Fries Masala</h3>
+<p><strong>Ingredients:</strong> Potatoes, salt, masala mix.</p>
+<p><strong>Steps:</strong> Slice potatoes, fry, add masala.</p>
+<h3 class="text-2xl font-semibold mt-6">Crunchy Broast</h3>
+<p><strong>Ingredients:</strong> Chicken, broast masala, flour, egg.</p>
+<p><strong>Steps:</strong> Marinate chicken, coat, deep fry.</p>
+<h3 class="text-2xl font-semibold mt-6">Chicken Karahi</h3>
+<p><strong>Ingredients:</strong> Chicken, tomatoes, garlic, green chili, spices.</p>
+<p><strong>Steps:</strong> Cook chicken, add tomatoes, spices, fry till oil separates.</p>
+<h3 class="text-2xl font-semibold mt-6">Beef Nihari</h3>
+<p><strong>Ingredients:</strong> Beef, nihari masala, flour slurry.</p>
+<p><strong>Steps:</strong> Cook beef long, add masala, thicken with flour.</p>
+<h3 class="text-2xl font-semibold mt-6">Pulao</h3>
+<p><strong>Ingredients:</strong> Rice, chicken/beef, onions, spices.</p>
+<p><strong>Steps:</strong> Fry onions, add meat, add water & rice, cook.</p>
+<h3 class="text-2xl font-semibold mt-6">Haleem</h3>
+<p><strong>Ingredients:</strong> Meat, lentils, wheat, spices.</p>
+<p><strong>Steps:</strong> Cook everything, blend slightly, fry topping.</p>
+<h3 class="text-2xl font-semibold mt-6">Seekh Kabab</h3>
+<p><strong>Ingredients:</strong> Minced meat, spices.</p>
+<p><strong>Steps:</strong> Mix spices, shape on skewers, grill.</p>
+<h3 class="text-2xl font-semibold mt-6">Chocolate Cake</h3>
+<p><strong>Ingredients:</strong> Flour, cocoa, sugar, eggs.</p>
+<p><strong>Steps:</strong> Mix ingredients, bake.</p>
+<h3 class="text-2xl font-semibold mt-6">Kheer</h3>
+<p><strong>Ingredients:</strong> Rice, milk, sugar, cardamom.</p>
+<p><strong>Steps:</strong> Cook rice in milk, add sugar.</p>
+<h3 class="text-2xl font-semibold mt-6">Custard</h3>
+<p><strong>Ingredients:</strong> Milk, custard powder, sugar.</p>
+<p><strong>Steps:</strong> Mix, cook till thick.</p>
+<h3 class="text-2xl font-semibold mt-6">Oreo Delight</h3>
+<p><strong>Ingredients:</strong> Oreo, cream, chocolate.</p>
+<p><strong>Steps:</strong> Layer Oreo & cream, chill.</p>
+<h3 class="text-2xl font-semibold mt-6">Gulab Jamun</h3>
+<p><strong>Ingredients:</strong> Milk powder, sugar syrup.</p>
+<p><strong>Steps:</strong> Make balls, fry, dip in syrup.</p>
+</section>
+</body>
+</html>
